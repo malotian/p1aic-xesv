@@ -1,0 +1,93 @@
+{
+  "nodeTypes": {
+    "f628015eb5476ef04e0422fd18b8a83f-1": {
+      "_id": "f628015eb5476ef04e0422fd18b8a83f-1",
+      "description": "Reads, optionally stages to nodeState, and evaluates a PingOne AIC Environment Secret/Variable (ESV) or JSON ESV property, routing to true or false.",
+      "displayName": "XEsv",
+      "errorOutcome": true,
+      "inputs": [],
+      "libraries": [],
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "outputs": [],
+      "properties": {
+        "defaultValue": {
+          "defaultValue": true,
+          "description": "Fallback outcome (true or false) if the ESV or JSON key is missing or undefined.",
+          "multivalued": false,
+          "required": false,
+          "title": "Default Outcome When Missing",
+          "type": "BOOLEAN"
+        },
+        "esvName": {
+          "defaultValue": "esv.feature.config",
+          "description": "Name of the ESV in systemEnv (e.g. 'esv.feature.config' for a JSON map, or a standalone ESV like 'esv.mfa.enabled').",
+          "multivalued": false,
+          "required": true,
+          "title": "ESV Name",
+          "type": "STRING"
+        },
+        "expectedValue": {
+          "defaultValue": "true",
+          "description": "Expected value to match (defaults to 'true' for boolean checks, or any string/number value such as 'prod' or 'enabled').",
+          "multivalued": false,
+          "required": false,
+          "title": "Expected Value",
+          "type": "STRING"
+        },
+        "jsonKey": {
+          "defaultValue": "toggleMfa",
+          "description": "Optional property name or dot-path (e.g. 'toggleMfa', 'skipRiskCheck', 'auth.mode') when ESV Name holds a JSON object. Leave empty for scalar ESVs.",
+          "multivalued": false,
+          "required": false,
+          "title": "JSON Key / Path (Optional)",
+          "type": "STRING"
+        },
+        "logEvaluations": {
+          "defaultValue": true,
+          "description": "When enabled, logs the ESV lookup and resolved outcome.",
+          "multivalued": false,
+          "required": false,
+          "title": "Log Evaluations",
+          "type": "BOOLEAN"
+        },
+        "negate": {
+          "defaultValue": false,
+          "description": "When enabled, inverts the evaluated result (true routes to false, false routes to true).",
+          "multivalued": false,
+          "required": false,
+          "title": "Invert Outcome",
+          "type": "BOOLEAN"
+        },
+        "outcomeOnError": {
+          "defaultValue": "default",
+          "description": "Outcome to take on runtime/JSON parse error: 'default' (uses defaultValue true/false) or 'error' (routes to the error outcome port).",
+          "multivalued": false,
+          "required": false,
+          "title": "Outcome on Error",
+          "type": "STRING"
+        },
+        "stageToState": {
+          "defaultValue": "",
+          "description": "Optional nodeState shared key to store the resolved ESV value under for downstream nodes.",
+          "multivalued": false,
+          "required": false,
+          "title": "Stage Value to State Key",
+          "type": "STRING"
+        }
+      },
+      "script": "file://XEsv.nodeTypes.js",
+      "serviceName": "f628015eb5476ef04e0422fd18b8a83f",
+      "tags": [
+        "Decision",
+        "Configuration",
+        "utilities",
+        "esv"
+      ],
+      "version": 1
+    }
+  },
+  "meta": null
+}
